@@ -2,7 +2,7 @@
   "mcpServers": {
     "baton": {
       "command": "npx",
-      "args": ["-y", "@batonhq/mcp"],
+      "args": ["-y", "@geeksdobyte/baton-mcp"],
       "env": { "BATON_AGENT": "claude-code" }
     }
   }

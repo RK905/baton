@@ -1,4 +1,4 @@
-"""Packet construction, canonical hashing and ed25519 signatures (wire-compatible with @batonhq/spec)."""
+"""Packet construction, canonical hashing and ed25519 signatures (wire-compatible with @geeksdobyte/baton-spec)."""
 
 from __future__ import annotations
 

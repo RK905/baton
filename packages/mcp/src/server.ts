@@ -14,8 +14,8 @@ import {
   serverClient,
   verifySources,
   writePacket,
-} from "@batonhq/core";
-import { redactPacket, scanPacket } from "@batonhq/redact";
+} from "@geeksdobyte/baton-core";
+import { redactPacket, scanPacket } from "@geeksdobyte/baton-redact";
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 

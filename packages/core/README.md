@@ -1,4 +1,4 @@
-# @batonhq/core
+# @geeksdobyte/baton-core
 
 Baton building blocks shared by the CLI and MCP server: build, store, verify, render, query, transport.
 

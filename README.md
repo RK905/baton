@@ -65,18 +65,18 @@ flowchart LR
 
 ## Quickstart
 
-> Packages are published under `@batonhq/*`. Until the first npm release, build from source:
+> Packages are published under `@geeksdobyte/baton-*`. Until the first npm release, build from source:
 > `git clone https://github.com/RK905/baton && cd baton && pnpm install && pnpm build`, then use
 > `node packages/cli/dist/index.js` for `baton` and `node packages/mcp/dist/index.js` for the MCP server.
 
 ### Solo (no server) — 60 seconds
 
 ```bash
-npm i -g @batonhq/cli
+npm i -g @geeksdobyte/baton-cli
 baton init --user you@example.com          # creates ~/.baton and your signing key
 
 # Claude Code
-claude mcp add baton -- npx -y @batonhq/mcp
+claude mcp add baton -- npx -y @geeksdobyte/baton-mcp
 # …or install the plugin (adds /handoff + /receive + skills):
 #   /plugin marketplace add RK905/baton
 #   /plugin install baton@baton
@@ -126,9 +126,9 @@ Baton is an [MCP](https://modelcontextprotocol.io) server plus a CLI and SDKs, s
 | **OpenAI Codex CLI** | [`config.toml` + AGENTS.md](plugins/codex) |
 | **Gemini CLI** | [`settings.json`](plugins/gemini-cli) |
 | **Zed** | [`context_servers`](plugins/zed) |
-| **Any MCP client** | `npx -y @batonhq/mcp` over stdio + [`AGENTS.md`](plugins/AGENTS.md) |
+| **Any MCP client** | `npx -y @geeksdobyte/baton-mcp` over stdio + [`AGENTS.md`](plugins/AGENTS.md) |
 | **Python agents** (LangGraph, CrewAI, OpenAI Agents SDK, AutoGen, custom) | [`sdks/python`](sdks/python) |
-| **TypeScript agents / services** | [`@batonhq/sdk`](packages/sdk) + [`@batonhq/core`](packages/core) |
+| **TypeScript agents / services** | [`@geeksdobyte/baton-sdk`](packages/sdk) + [`@geeksdobyte/baton-core`](packages/core) |
 
 MCP tools: `handoff_create` · `handoff_redact` · `handoff_send` · `handoff_receive` · `handoff_verify` ·
 `handoff_query` · `handoff_list` · `handoff_revoke`. Prompts: `handoff`, `receive`. Resources: `baton://packet/{id}`.
@@ -187,14 +187,14 @@ Examples: [`examples/`](examples)
 
 ```
 packages/
-  spec/      @batonhq/spec    packet schema (zod + JSON Schema), canonical hashing, ed25519 signatures
-  redact/    @batonhq/redact  local secret/PII detectors and redaction
-  core/      @batonhq/core    build, source fingerprinting/verification, rendering, query, local store, transport
-  mcp/       @batonhq/mcp     MCP server (stdio) — tools, prompts, resources
-  cli/       @batonhq/cli     `baton` command
-  sdk/       @batonhq/sdk     TypeScript client for the team server API
+  spec/      @geeksdobyte/baton-spec    packet schema (zod + JSON Schema), canonical hashing, ed25519 signatures
+  redact/    @geeksdobyte/baton-redact  local secret/PII detectors and redaction
+  core/      @geeksdobyte/baton-core    build, source fingerprinting/verification, rendering, query, local store, transport
+  mcp/       @geeksdobyte/baton-mcp     MCP server (stdio) — tools, prompts, resources
+  cli/       @geeksdobyte/baton-cli     `baton` command
+  sdk/       @geeksdobyte/baton-sdk     TypeScript client for the team server API
 apps/
-  server/    @batonhq/server  multi-tenant team server (Hono + Postgres)
+  server/    @geeksdobyte/baton-server  multi-tenant team server (Hono + Postgres)
 sdks/python/ baton-sdk        Python client + packet builder (wire-compatible signatures)
 plugins/                      Claude Code plugin + configs for Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed, Desktop
 deploy/helm/                  Helm chart

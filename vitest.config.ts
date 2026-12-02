@@ -6,10 +6,10 @@ const pkg = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
-      "@batonhq/spec": pkg("./packages/spec/src/index.ts"),
-      "@batonhq/redact": pkg("./packages/redact/src/index.ts"),
-      "@batonhq/core": pkg("./packages/core/src/index.ts"),
-      "@batonhq/sdk": pkg("./packages/sdk/src/index.ts"),
+      "@geeksdobyte/baton-spec": pkg("./packages/spec/src/index.ts"),
+      "@geeksdobyte/baton-redact": pkg("./packages/redact/src/index.ts"),
+      "@geeksdobyte/baton-core": pkg("./packages/core/src/index.ts"),
+      "@geeksdobyte/baton-sdk": pkg("./packages/sdk/src/index.ts"),
     },
   },
   test: {

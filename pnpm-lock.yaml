@@ -23,18 +23,18 @@ importers:
 
   apps/server:
     dependencies:
-      '@batonhq/core':
-        specifier: workspace:*
-        version: link:../../packages/core
-      '@batonhq/redact':
-        specifier: workspace:*
-        version: link:../../packages/redact
-      '@batonhq/spec':
-        specifier: workspace:*
-        version: link:../../packages/spec
       '@electric-sql/pglite':
         specifier: ^0.6.1
         version: 0.6.1
+      '@geeksdobyte/baton-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@geeksdobyte/baton-redact':
+        specifier: workspace:*
+        version: link:../../packages/redact
+      '@geeksdobyte/baton-spec':
+        specifier: workspace:*
+        version: link:../../packages/spec
       '@hono/node-server':
         specifier: ^2.1.0
         version: 2.1.11(hono@4.13.23)
@@ -60,16 +60,16 @@ importers:
 
   packages/cli:
     dependencies:
-      '@batonhq/core':
+      '@geeksdobyte/baton-core':
         specifier: workspace:*
         version: link:../core
-      '@batonhq/redact':
+      '@geeksdobyte/baton-redact':
         specifier: workspace:*
         version: link:../redact
-      '@batonhq/sdk':
+      '@geeksdobyte/baton-sdk':
         specifier: workspace:*
         version: link:../sdk
-      '@batonhq/spec':
+      '@geeksdobyte/baton-spec':
         specifier: workspace:*
         version: link:../spec
       commander:
@@ -78,25 +78,25 @@ importers:
 
   packages/core:
     dependencies:
-      '@batonhq/redact':
+      '@geeksdobyte/baton-redact':
         specifier: workspace:*
         version: link:../redact
-      '@batonhq/sdk':
+      '@geeksdobyte/baton-sdk':
         specifier: workspace:*
         version: link:../sdk
-      '@batonhq/spec':
+      '@geeksdobyte/baton-spec':
         specifier: workspace:*
         version: link:../spec
 
   packages/mcp:
     dependencies:
-      '@batonhq/core':
+      '@geeksdobyte/baton-core':
         specifier: workspace:*
         version: link:../core
-      '@batonhq/redact':
+      '@geeksdobyte/baton-redact':
         specifier: workspace:*
         version: link:../redact
-      '@batonhq/spec':
+      '@geeksdobyte/baton-spec':
         specifier: workspace:*
         version: link:../spec
       '@modelcontextprotocol/sdk':
@@ -108,13 +108,13 @@ importers:
 
   packages/redact:
     dependencies:
-      '@batonhq/spec':
+      '@geeksdobyte/baton-spec':
         specifier: workspace:*
         version: link:../spec
 
   packages/sdk:
     dependencies:
-      '@batonhq/spec':
+      '@geeksdobyte/baton-spec':
         specifier: workspace:*
         version: link:../spec
 

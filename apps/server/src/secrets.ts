@@ -1,5 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { ulid } from "@batonhq/spec";
+import { ulid } from "@geeksdobyte/baton-spec";
 import { ConfigError } from "./config.js";
 
 export interface KeyRing {

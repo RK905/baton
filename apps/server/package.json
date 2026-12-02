@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/server",
+  "name": "@geeksdobyte/baton-server",
   "version": "0.1.0",
   "description": "Baton team server: multi-tenant packet hosting with RBAC, SSO/OIDC, SCIM, audit log, retention and encryption at rest.",
   "license": "MIT",
@@ -15,9 +15,9 @@
     "start": "node dist/main.js serve"
   },
   "dependencies": {
-    "@batonhq/core": "workspace:*",
-    "@batonhq/redact": "workspace:*",
-    "@batonhq/spec": "workspace:*",
+    "@geeksdobyte/baton-core": "workspace:*",
+    "@geeksdobyte/baton-redact": "workspace:*",
+    "@geeksdobyte/baton-spec": "workspace:*",
     "@electric-sql/pglite": "^0.6.1",
     "@hono/node-server": "^2.1.0",
     "hono": "^4.13.0",

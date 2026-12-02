@@ -1,4 +1,4 @@
-import { packetId, parsePacket, SPEC_VERSION, type Packet } from "@batonhq/spec";
+import { packetId, parsePacket, SPEC_VERSION, type Packet } from "@geeksdobyte/baton-spec";
 import { captureSource } from "./sources.js";
 
 export interface DraftInput {

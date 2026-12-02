@@ -1,5 +1,5 @@
-import { signPacket, verifyIntegrity, type Packet } from "@batonhq/spec";
-import { redactPacket, scanPacket, type RedactionPolicy, type ScanReport } from "@batonhq/redact";
+import { signPacket, verifyIntegrity, type Packet } from "@geeksdobyte/baton-spec";
+import { redactPacket, scanPacket, type RedactionPolicy, type ScanReport } from "@geeksdobyte/baton-redact";
 import { applyStaleness, verifySources, type SourceCheck } from "./sources.js";
 import { renderForAgent } from "./render.js";
 import { loadOrCreateKey, trustedKeys } from "./store.js";

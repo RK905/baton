@@ -1,8 +1,8 @@
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { generateSigningKey, parsePacket, publicKeyFromPrivate, keyIdFor, type Packet } from "@batonhq/spec";
-import type { RedactionPolicy } from "@batonhq/redact";
+import { generateSigningKey, parsePacket, publicKeyFromPrivate, keyIdFor, type Packet } from "@geeksdobyte/baton-spec";
+import type { RedactionPolicy } from "@geeksdobyte/baton-redact";
 
 export interface BatonConfig {
   /** Baton server base URL for cloud/team sharing. Env: BATON_SERVER */

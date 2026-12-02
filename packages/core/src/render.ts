@@ -1,6 +1,6 @@
-import type { Packet } from "@batonhq/spec";
+import type { Packet } from "@geeksdobyte/baton-spec";
 import type { SourceCheck } from "./sources.js";
-import type { IntegrityResult } from "@batonhq/spec";
+import type { IntegrityResult } from "@geeksdobyte/baton-spec";
 
 const BADGE: Record<string, string> = { verified: "✓", inferred: "~", reported: "@", stale: "!" };
 const CHECK: Record<string, string> = { ok: "source ok", moved: "source moved", changed: "SOURCE CHANGED", missing: "SOURCE MISSING", unchecked: "not re-checked", outside_roots: "not checked (outside roots)" };

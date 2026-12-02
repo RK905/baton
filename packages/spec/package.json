@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/spec",
+  "name": "@geeksdobyte/baton-spec",
   "version": "0.1.0",
   "description": "Baton Handoff Packet specification: schema, canonical hashing and ed25519 signatures.",
   "license": "MIT",

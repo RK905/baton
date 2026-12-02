@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalize, generateSigningKey, hashPacket, packetId, parsePacket, PacketValidationError, signPacket, verifyIntegrity, SPEC_VERSION } from "@batonhq/spec";
+import { canonicalize, generateSigningKey, hashPacket, packetId, parsePacket, PacketValidationError, signPacket, verifyIntegrity, SPEC_VERSION } from "@geeksdobyte/baton-spec";
 
 export const sample = () =>
   parsePacket({

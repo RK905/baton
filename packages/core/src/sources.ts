@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
-import { sha256Hex, type Packet } from "@batonhq/spec";
+import { sha256Hex, type Packet } from "@geeksdobyte/baton-spec";
 
 export interface FileRef {
   path: string;

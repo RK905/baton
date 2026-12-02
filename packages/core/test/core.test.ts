@@ -2,8 +2,8 @@ import { describe, expect, it, beforeAll } from "vitest";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildPacket, open, queryPacket, renderForAgent, seal, verifySources, parseFileRef } from "@batonhq/core";
-import { verifyIntegrity } from "@batonhq/spec";
+import { buildPacket, open, queryPacket, renderForAgent, seal, verifySources, parseFileRef } from "@geeksdobyte/baton-core";
+import { verifyIntegrity } from "@geeksdobyte/baton-spec";
 
 let ws: string;
 beforeAll(() => {
@@ -96,7 +96,7 @@ describe("query", () => {
 });
 
 describe("link parsing", async () => {
-  const { parseShareUrl, parsePacketUrl } = await import("@batonhq/sdk");
+  const { parseShareUrl, parsePacketUrl } = await import("@geeksdobyte/baton-sdk");
   it("parses share and packet URLs, including path prefixes", () => {
     const t = "A".repeat(43);
     expect(parseShareUrl(`https://b.example.com/s/${t}`)).toEqual({ baseUrl: "https://b.example.com", token: t });

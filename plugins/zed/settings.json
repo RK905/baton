@@ -1,7 +1,7 @@
 {
   "context_servers": {
     "baton": {
-      "command": { "path": "npx", "args": ["-y", "@batonhq/mcp"], "env": { "BATON_AGENT": "zed" } }
+      "command": { "path": "npx", "args": ["-y", "@geeksdobyte/baton-mcp"], "env": { "BATON_AGENT": "zed" } }
     }
   }
 }

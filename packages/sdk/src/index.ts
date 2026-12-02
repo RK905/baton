@@ -1,4 +1,4 @@
-import type { Packet } from "@batonhq/spec";
+import type { Packet } from "@geeksdobyte/baton-spec";
 
 export type Role = "owner" | "admin" | "member" | "viewer" | "auditor";
 export type Scope = "packets:read" | "packets:write" | "admin" | "audit:read" | "scim";

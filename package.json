@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "pnpm -r exec rm -rf dist",
-    "dev:server": "pnpm --filter @batonhq/server dev",
+    "dev:server": "pnpm --filter @geeksdobyte/baton-server dev",
     "baton": "node packages/cli/dist/index.js"
   },
   "devDependencies": {

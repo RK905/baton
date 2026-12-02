@@ -8,7 +8,7 @@ COPY packages ./packages
 COPY apps ./apps
 RUN pnpm install --frozen-lockfile
 RUN pnpm build
-RUN pnpm --filter @batonhq/server deploy --prod --legacy /out
+RUN pnpm --filter @geeksdobyte/baton-server deploy --prod --legacy /out
 
 # ── runtime ────────────────────────────────────────────────────────────
 FROM node:22-alpine AS runtime

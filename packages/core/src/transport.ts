@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { BatonClient, parsePacketUrl, parseShareUrl } from "@batonhq/sdk";
-import { parsePacket, type Packet } from "@batonhq/spec";
+import { BatonClient, parsePacketUrl, parseShareUrl } from "@geeksdobyte/baton-sdk";
+import { parsePacket, type Packet } from "@geeksdobyte/baton-spec";
 import { listLocal, loadConfig, readPacketFile } from "./store.js";
 
 export interface Resolved {

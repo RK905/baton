@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/mcp",
+  "name": "@geeksdobyte/baton-mcp",
   "version": "0.1.0",
   "description": "Baton MCP server: create, redact, sign, send, receive and verify handoff packets from any MCP-capable agent.",
   "license": "MIT",
@@ -26,9 +26,9 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@batonhq/core": "workspace:*",
-    "@batonhq/redact": "workspace:*",
-    "@batonhq/spec": "workspace:*",
+    "@geeksdobyte/baton-core": "workspace:*",
+    "@geeksdobyte/baton-redact": "workspace:*",
+    "@geeksdobyte/baton-spec": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.1.0"
   },

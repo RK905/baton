@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/cli",
+  "name": "@geeksdobyte/baton-cli",
   "version": "0.1.0",
   "description": "baton — command-line tool to create, share, receive and verify AI handoff packets.",
   "license": "MIT",
@@ -18,10 +18,10 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@batonhq/core": "workspace:*",
-    "@batonhq/redact": "workspace:*",
-    "@batonhq/sdk": "workspace:*",
-    "@batonhq/spec": "workspace:*",
+    "@geeksdobyte/baton-core": "workspace:*",
+    "@geeksdobyte/baton-redact": "workspace:*",
+    "@geeksdobyte/baton-sdk": "workspace:*",
+    "@geeksdobyte/baton-spec": "workspace:*",
     "commander": "^14.0.0"
   },
   "repository": {

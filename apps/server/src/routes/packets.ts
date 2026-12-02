@@ -1,8 +1,8 @@
 import { Hono, type Context } from "hono";
 import { z } from "zod";
-import { parsePacket, PacketValidationError, verifyIntegrity, type Packet } from "@batonhq/spec";
-import { scanPacket } from "@batonhq/redact";
-import { queryPacket } from "@batonhq/core";
+import { parsePacket, PacketValidationError, verifyIntegrity, type Packet } from "@geeksdobyte/baton-spec";
+import { scanPacket } from "@geeksdobyte/baton-redact";
+import { queryPacket } from "@geeksdobyte/baton-core";
 import { HttpError, isAdmin, require_, type AppEnv, type Principal } from "../auth.js";
 import { audit } from "../audit.js";
 import type { Queryable } from "../db.js";

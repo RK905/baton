@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { createPublicKey } from "node:crypto";
-import { keyIdFor } from "@batonhq/spec";
-import { compileRules } from "@batonhq/redact";
+import { keyIdFor } from "@geeksdobyte/baton-spec";
+import { compileRules } from "@geeksdobyte/baton-redact";
 import { ALL_SCOPES, HttpError, isAdmin, require_, ROLE_SCOPES, type AppEnv, type Role, type Scope } from "../auth.js";
 import { audit, toIso, verifyChain } from "../audit.js";
 import { actor, body, iso, type Deps } from "../deps.js";

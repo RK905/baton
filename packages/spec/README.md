@@ -1,4 +1,4 @@
-# @batonhq/spec
+# @geeksdobyte/baton-spec
 
 Baton Handoff Packet specification: schema, canonical hashing and ed25519 signatures.
 

@@ -3,12 +3,12 @@
 ```mermaid
 flowchart TB
   subgraph Client["Developer machine / agent runtime"]
-    AG[Agent: Claude Code · Cursor · Codex · Copilot · Gemini · custom] -- MCP stdio --> MCP["@batonhq/mcp"]
-    CLI["@batonhq/cli"] --> CORE
-    MCP --> CORE["@batonhq/core<br/>build · fingerprint · verify · render · query · store"]
-    CORE --> RED["@batonhq/redact"]
-    CORE --> SPEC["@batonhq/spec<br/>schema · canonical hash · ed25519"]
-    CORE --> SDK["@batonhq/sdk"]
+    AG[Agent: Claude Code · Cursor · Codex · Copilot · Gemini · custom] -- MCP stdio --> MCP["@geeksdobyte/baton-mcp"]
+    CLI["@geeksdobyte/baton-cli"] --> CORE
+    MCP --> CORE["@geeksdobyte/baton-core<br/>build · fingerprint · verify · render · query · store"]
+    CORE --> RED["@geeksdobyte/baton-redact"]
+    CORE --> SPEC["@geeksdobyte/baton-spec<br/>schema · canonical hash · ed25519"]
+    CORE --> SDK["@geeksdobyte/baton-sdk"]
     CORE --- FS[("~/.baton<br/>keys · outbox · inbox · policy")]
   end
   SDK -- HTTPS bearer --> LB[Load balancer / ingress]

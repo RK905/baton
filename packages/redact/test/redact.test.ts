@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { redactPacket, redactText, scanPacket, scanText } from "@batonhq/redact";
-import { packetId, parsePacket, SPEC_VERSION } from "@batonhq/spec";
+import { redactPacket, redactText, scanPacket, scanText } from "@geeksdobyte/baton-redact";
+import { packetId, parsePacket, SPEC_VERSION } from "@geeksdobyte/baton-spec";
 
 // Fake credentials assembled at runtime so this file never trips secret scanners itself.
 const j = (...p: string[]) => p.join("");

@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { randomBytes } from "node:crypto";
 import pino from "pino";
-import { buildPacket } from "@batonhq/core";
-import { generateSigningKey, signPacket, type Packet } from "@batonhq/spec";
+import { buildPacket } from "@geeksdobyte/baton-core";
+import { generateSigningKey, signPacket, type Packet } from "@geeksdobyte/baton-spec";
 import { createApp } from "../src/app.js";
 import { bootstrapOrg } from "../src/bootstrap.js";
 import { loadConfig } from "../src/config.js";

@@ -13,7 +13,7 @@ cd sdks/python && PYTHONPATH=src python -m unittest discover tests
 
 ## Guidelines
 - **Spec changes** (`packages/spec`): additive and optional within `baton/1.x`. Update `docs/spec.md`, regenerate the
-  JSON Schema (`pnpm --filter @batonhq/spec build`) and examples (`pnpm tsx scripts/gen-examples.ts`), and keep the
+  JSON Schema (`pnpm --filter @geeksdobyte/baton-spec build`) and examples (`pnpm tsx scripts/gen-examples.ts`), and keep the
   Python SDK wire-compatible (its tests hash the examples).
 - **Redaction rules**: add a positive *and* a negative test. Never commit real secrets — build fake ones at runtime
   (see `packages/redact/test`).

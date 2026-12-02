@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import type { Packet } from "@batonhq/spec";
+import type { Packet } from "@geeksdobyte/baton-spec";
 import { HttpError, type AppEnv } from "../auth.js";
 import type { Deps } from "../deps.js";
 import { openShareLink, summary } from "./packets.js";

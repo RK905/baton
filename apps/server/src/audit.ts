@@ -1,4 +1,4 @@
-import { canonicalize } from "@batonhq/spec";
+import { canonicalize } from "@geeksdobyte/baton-spec";
 import type { Queryable } from "./db.js";
 import { newId, sha256 } from "./secrets.js";
 

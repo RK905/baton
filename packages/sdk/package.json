@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/sdk",
+  "name": "@geeksdobyte/baton-sdk",
   "version": "0.1.0",
   "description": "TypeScript client for the Baton server API (packets, share links, audit, admin).",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@batonhq/spec": "workspace:*"
+    "@geeksdobyte/baton-spec": "workspace:*"
   },
   "repository": {
     "type": "git",

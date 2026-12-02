@@ -1,5 +1,5 @@
 import { ENGINE, BUILTIN_RULES, ENTROPY_RULE, type Rule, type Severity } from "./rules.js";
-import type { Packet } from "@batonhq/spec";
+import type { Packet } from "@geeksdobyte/baton-spec";
 
 export { ENGINE, BUILTIN_RULES, ENTROPY_RULE, shannonEntropy, type Rule, type Severity } from "./rules.js";
 

@@ -1,4 +1,4 @@
-# @batonhq/redact
+# @geeksdobyte/baton-redact
 
 Local-first secret and PII scanner/redactor for Baton handoff packets.
 

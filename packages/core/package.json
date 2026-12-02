@@ -1,5 +1,5 @@
 {
-  "name": "@batonhq/core",
+  "name": "@geeksdobyte/baton-core",
   "version": "0.1.0",
   "description": "Baton building blocks shared by the CLI and MCP server: build, store, verify, render, query, transport.",
   "license": "MIT",
@@ -23,9 +23,9 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@batonhq/spec": "workspace:*",
-    "@batonhq/redact": "workspace:*",
-    "@batonhq/sdk": "workspace:*"
+    "@geeksdobyte/baton-spec": "workspace:*",
+    "@geeksdobyte/baton-redact": "workspace:*",
+    "@geeksdobyte/baton-sdk": "workspace:*"
   },
   "repository": {
     "type": "git",

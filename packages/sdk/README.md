@@ -1,4 +1,4 @@
-# @batonhq/sdk
+# @geeksdobyte/baton-sdk
 
 TypeScript client for the Baton server API (packets, share links, audit, admin).
 

@@ -18,10 +18,10 @@ import {
   trustKey,
   writePacket,
   type DraftInput,
-} from "@batonhq/core";
-import { redactPacket, scanPacket, type ScanReport } from "@batonhq/redact";
-import { BatonClient, type Role, type Scope } from "@batonhq/sdk";
-import { parsePacket, verifyIntegrity, PacketValidationError } from "@batonhq/spec";
+} from "@geeksdobyte/baton-core";
+import { redactPacket, scanPacket, type ScanReport } from "@geeksdobyte/baton-redact";
+import { BatonClient, type Role, type Scope } from "@geeksdobyte/baton-sdk";
+import { parsePacket, verifyIntegrity, PacketValidationError } from "@geeksdobyte/baton-spec";
 
 const VERSION = "0.1.0";
 const program = new Command();

@@ -1,4 +1,4 @@
-import type { Packet } from "@batonhq/spec";
+import type { Packet } from "@geeksdobyte/baton-spec";
 
 export interface Hit {
   kind: "fact" | "decision" | "pitfall" | "open_item" | "summary";
