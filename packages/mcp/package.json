@@ -4,12 +4,27 @@
   "description": "Baton MCP server: create, redact, sign, send, receive and verify handoff packets from any MCP-capable agent.",
   "license": "MIT",
   "type": "module",
-  "bin": { "baton-mcp": "./dist/index.js" },
+  "bin": {
+    "baton-mcp": "./dist/index.js"
+  },
   "main": "./dist/server.js",
   "types": "./dist/server.d.ts",
-  "exports": { ".": { "types": "./dist/server.d.ts", "default": "./dist/server.js" } },
-  "files": ["dist"],
-  "scripts": { "build": "tsc -p tsconfig.json && chmod +x dist/index.js", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
   "dependencies": {
     "@batonhq/core": "workspace:*",
     "@batonhq/redact": "workspace:*",
@@ -17,5 +32,29 @@
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.1.0"
   },
-  "repository": { "type": "git", "url": "https://github.com/RK905/baton.git", "directory": "packages/mcp" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RK905/baton.git",
+    "directory": "packages/mcp"
+  },
+  "keywords": [
+    "baton",
+    "mcp",
+    "model-context-protocol",
+    "claude-code",
+    "cursor",
+    "handoff",
+    "ai-agents"
+  ],
+  "homepage": "https://github.com/RK905/baton#readme",
+  "bugs": {
+    "url": "https://github.com/RK905/baton/issues"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
 }

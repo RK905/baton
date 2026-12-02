@@ -6,9 +6,46 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist"],
-  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
-  "dependencies": { "@batonhq/spec": "workspace:*" },
-  "repository": { "type": "git", "url": "https://github.com/RK905/baton.git", "directory": "packages/redact" }
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@batonhq/spec": "workspace:*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RK905/baton.git",
+    "directory": "packages/redact"
+  },
+  "keywords": [
+    "baton",
+    "secrets",
+    "pii",
+    "redaction",
+    "secret-scanning"
+  ],
+  "homepage": "https://github.com/RK905/baton#readme",
+  "bugs": {
+    "url": "https://github.com/RK905/baton/issues"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
 }

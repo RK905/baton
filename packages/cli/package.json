@@ -4,9 +4,19 @@
   "description": "baton — command-line tool to create, share, receive and verify AI handoff packets.",
   "license": "MIT",
   "type": "module",
-  "bin": { "baton": "./dist/index.js" },
-  "files": ["dist"],
-  "scripts": { "build": "tsc -p tsconfig.json && chmod +x dist/index.js", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "bin": {
+    "baton": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
   "dependencies": {
     "@batonhq/core": "workspace:*",
     "@batonhq/redact": "workspace:*",
@@ -14,5 +24,27 @@
     "@batonhq/spec": "workspace:*",
     "commander": "^14.0.0"
   },
-  "repository": { "type": "git", "url": "https://github.com/RK905/baton.git", "directory": "packages/cli" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RK905/baton.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "baton",
+    "cli",
+    "handoff",
+    "ai-agents",
+    "mcp"
+  ],
+  "homepage": "https://github.com/RK905/baton#readme",
+  "bugs": {
+    "url": "https://github.com/RK905/baton/issues"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
 }
