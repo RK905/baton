@@ -129,7 +129,9 @@ export class BatonClient {
   private readonly f: typeof fetch;
 
   constructor(private readonly opts: BatonClientOptions) {
-    this.base = opts.baseUrl.replace(/\/+$/, "");
+    let base = opts.baseUrl;
+    while (base.endsWith("/")) base = base.slice(0, -1);
+    this.base = base;
     this.f = opts.fetch ?? fetch;
   }
 

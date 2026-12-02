@@ -35,15 +35,22 @@ const Env = z.object({
   BATON_MAX_BODY_BYTES: z.coerce.number().int().default(3 * 1024 * 1024),
 });
 
+/** Configuration problems; messages never contain configured values, so they are safe to log. */
+export class ConfigError extends Error {}
+
 export type Config = z.infer<typeof Env> & { production: boolean; publicUrl: string };
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
-  const c = Env.parse(env);
+  const parsed = Env.safeParse(env);
+  if (!parsed.success) {
+    throw new ConfigError(`Invalid configuration: ${parsed.error.issues.map((i) => `${i.path.join(".")} (${i.code})`).join(", ")}`);
+  }
+  const c = parsed.data;
   const production = c.NODE_ENV === "production";
   if (production) {
-    if (!c.BATON_ENCRYPTION_KEYS) throw new Error("BATON_ENCRYPTION_KEYS is required in production");
-    if (!c.DATABASE_URL.startsWith("postgres")) throw new Error("DATABASE_URL must be a postgres:// URL in production");
-    if (!c.BATON_PUBLIC_URL.startsWith("https://")) throw new Error("BATON_PUBLIC_URL must be https:// in production");
+    if (!c.BATON_ENCRYPTION_KEYS) throw new ConfigError("BATON_ENCRYPTION_KEYS is required in production");
+    if (!c.DATABASE_URL.startsWith("postgres")) throw new ConfigError("DATABASE_URL must be a postgres:// URL in production");
+    if (!c.BATON_PUBLIC_URL.startsWith("https://")) throw new ConfigError("BATON_PUBLIC_URL must be https:// in production");
   }
   return { ...c, production, publicUrl: c.BATON_PUBLIC_URL.replace(/\/+$/, "") };
 }

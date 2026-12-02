@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { ulid } from "@batonhq/spec";
+import { ConfigError } from "./config.js";
 
 export interface KeyRing {
   primary: string;
@@ -8,7 +9,7 @@ export interface KeyRing {
 
 export function loadKeyRing(spec: string | undefined, production: boolean, warn: (m: string) => void): KeyRing {
   if (!spec) {
-    if (production) throw new Error("BATON_ENCRYPTION_KEYS is required in production");
+    if (production) throw new ConfigError("BATON_ENCRYPTION_KEYS is required in production");
     warn("BATON_ENCRYPTION_KEYS not set — using an insecure, well-known development key. Never do this in production.");
     return { primary: "dev", keys: new Map([["dev", createHash("sha256").update("baton-insecure-dev-key").digest()]]) };
   }
@@ -16,9 +17,9 @@ export function loadKeyRing(spec: string | undefined, production: boolean, warn:
   let primary = "";
   for (const part of spec.split(",").map((s) => s.trim()).filter(Boolean)) {
     const [kid, b64] = part.split(":");
-    if (!kid || !b64) throw new Error(`BATON_ENCRYPTION_KEYS entry "${part.slice(0, 8)}…" must be kid:base64`);
+    if (!kid || !b64) throw new ConfigError("every BATON_ENCRYPTION_KEYS entry must look like kid:base64key");
     const key = Buffer.from(b64, "base64");
-    if (key.length !== 32) throw new Error(`encryption key "${kid}" must be 32 bytes (got ${key.length})`);
+    if (key.length !== 32) throw new ConfigError(`encryption key "${kid}" must decode to 32 bytes`);
     keys.set(kid, key);
     primary ||= kid;
   }

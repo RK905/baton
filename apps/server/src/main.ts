@@ -3,15 +3,15 @@ import { serve } from "@hono/node-server";
 import { parseArgs } from "node:util";
 import { createApp, createLogger, VERSION } from "./app.js";
 import { bootstrapOrg } from "./bootstrap.js";
-import { loadConfig } from "./config.js";
+import { ConfigError, loadConfig } from "./config.js";
 import { connect, migrate } from "./db.js";
 import { sweep } from "./sweep.js";
 
 const cmd = process.argv[2] ?? "serve";
-const cfg = loadConfig();
-const log = createLogger(cfg.LOG_LEVEL);
+const log = createLogger(process.env.LOG_LEVEL ?? "info");
 
 async function main() {
+  const cfg = loadConfig();
   const db = await connect(cfg.DATABASE_URL, { poolMax: cfg.DATABASE_POOL_MAX, ssl: cfg.DATABASE_SSL });
   switch (cmd) {
     case "migrate": {
@@ -20,7 +20,7 @@ async function main() {
     }
     case "bootstrap": {
       const { values } = parseArgs({ args: process.argv.slice(3), options: { slug: { type: "string" }, name: { type: "string" }, email: { type: "string" }, "owner-name": { type: "string" } } });
-      if (!values.slug || !values.email) throw new Error("usage: baton-server bootstrap --slug acme --name 'Acme Inc' --email admin@acme.com");
+      if (!values.slug || !values.email) throw new StartupError("usage: baton-server bootstrap --slug acme --name 'Acme Inc' --email admin@acme.com");
       await migrate(db);
       const r = await bootstrapOrg(db, { slug: values.slug, name: values.name ?? values.slug, email: values.email, ownerName: values["owner-name"] });
       process.stdout.write(JSON.stringify(r, null, 2) + "\n");
@@ -51,19 +51,19 @@ async function main() {
       console.log(VERSION);
       return db.close();
     default:
-      throw new Error(`unknown command "${cmd}" (serve | migrate | bootstrap | sweep | version)`);
+      throw new StartupError(`unknown command "${cmd}" (serve | migrate | bootstrap | sweep | version)`);
   }
 }
 
-/** Startup errors can echo connection strings or key material from the environment; never log them raw. */
-function scrub(message: string): string {
-  return message
-    .replace(/([a-z][a-z0-9+.-]*:\/\/)[^\s/@]+@/gi, "$1[redacted]@")
-    .replace(/[A-Za-z0-9+/_-]{32,}={0,2}/g, "[redacted]");
-}
+/**
+ * Startup errors can echo connection strings or key material from the environment, so only messages we wrote
+ * ourselves (usage/config errors) are logged verbatim; anything else is reported by name and code.
+ */
+class StartupError extends Error {}
 
 main().catch((e: unknown) => {
-  const err = e as { name?: string; code?: string; message?: string };
-  log.fatal({ name: err?.name, code: err?.code }, scrub(String(err?.message ?? "startup failed")));
+  const err = e as { name?: string; code?: string };
+  if (e instanceof StartupError || e instanceof ConfigError) log.fatal(e.message);
+  else log.fatal({ name: err?.name, code: err?.code }, "startup failed — check DATABASE_URL reachability and configuration");
   process.exit(1);
 });
