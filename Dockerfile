@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ── build ──────────────────────────────────────────────────────────────
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /src
 RUN corepack enable
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
@@ -11,7 +11,7 @@ RUN pnpm build
 RUN pnpm --filter @geeksdobyte/baton-server deploy --prod --legacy /out
 
 # ── runtime ────────────────────────────────────────────────────────────
-FROM node:22-alpine AS runtime
+FROM node:25-alpine AS runtime
 ENV NODE_ENV=production PORT=8080
 RUN apk add --no-cache tini && addgroup -S baton && adduser -S -G baton -u 10001 baton
 WORKDIR /app
