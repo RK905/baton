@@ -7,7 +7,7 @@ const CHECK: Record<string, string> = { ok: "source ok", moved: "source moved", 
 
 /** Neutralize anything in packet text that could close our untrusted-data fence. */
 export function sanitize(s: string): string {
-  return s.replace(/<\/?\s*untrusted[-_ ]?handoff[^>]*>/gi, "[tag removed]").replace(/\u0000/g, "");
+  return s.replace(/<\/?[ \t]{0,8}untrusted[-_ ]?handoff[^<>]{0,200}>/gi, "[tag removed]").replace(/\u0000/g, "");
 }
 
 export function renderMarkdown(p: Packet, checks: SourceCheck[] = []): string {

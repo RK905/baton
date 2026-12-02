@@ -94,3 +94,17 @@ describe("query", () => {
     expect(queryPacket(draft(), "what did we try with cloudtrail that failed")[0]).toMatchObject({ kind: "pitfall" });
   });
 });
+
+describe("link parsing", async () => {
+  const { parseShareUrl, parsePacketUrl } = await import("@batonhq/sdk");
+  it("parses share and packet URLs, including path prefixes", () => {
+    const t = "A".repeat(43);
+    expect(parseShareUrl(`https://b.example.com/s/${t}`)).toEqual({ baseUrl: "https://b.example.com", token: t });
+    expect(parseShareUrl(`https://b.example.com/baton/s/${t}/`)).toEqual({ baseUrl: "https://b.example.com/baton", token: t });
+    expect(parseShareUrl("https://b.example.com/s/short")).toBeNull();
+    const id = "hp_01M8RYMYH0F96QHJKDPGXRCJQW";
+    expect(parsePacketUrl(`https://b.example.com/p/${id}`)).toEqual({ baseUrl: "https://b.example.com", id });
+    expect(parsePacketUrl(`https://b.example.com/x/v1/packets/${id}`)).toEqual({ baseUrl: "https://b.example.com/x", id });
+    expect(parsePacketUrl(`https://b.example.com/q/${id}`)).toBeNull();
+  });
+});

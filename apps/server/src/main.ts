@@ -55,7 +55,15 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  log.fatal({ err: e }, String(e?.message ?? e));
+/** Startup errors can echo connection strings or key material from the environment; never log them raw. */
+function scrub(message: string): string {
+  return message
+    .replace(/([a-z][a-z0-9+.-]*:\/\/)[^\s/@]+@/gi, "$1[redacted]@")
+    .replace(/[A-Za-z0-9+/_-]{32,}={0,2}/g, "[redacted]");
+}
+
+main().catch((e: unknown) => {
+  const err = e as { name?: string; code?: string; message?: string };
+  log.fatal({ name: err?.name, code: err?.code }, scrub(String(err?.message ?? "startup failed")));
   process.exit(1);
 });

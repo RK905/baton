@@ -100,9 +100,12 @@ export function parseShareUrl(ref: string): { baseUrl: string; token: string } |
   } catch {
     return null;
   }
-  const m = u.pathname.match(/^(.*)\/s\/([A-Za-z0-9_-]{20,})\/?$/);
-  if (!m) return null;
-  return { baseUrl: `${u.origin}${m[1]}`, token: m[2]! };
+  const path = u.pathname.replace(/\/$/, "");
+  const at = path.lastIndexOf("/s/");
+  if (at < 0) return null;
+  const token = path.slice(at + 3);
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) return null;
+  return { baseUrl: `${u.origin}${path.slice(0, at)}`, token };
 }
 
 /** Recognizes packet API URLs like https://host/v1/packets/hp_… or viewer URLs https://host/p/hp_… */
@@ -113,8 +116,12 @@ export function parsePacketUrl(ref: string): { baseUrl: string; id: string } | n
   } catch {
     return null;
   }
-  const m = u.pathname.match(/^(.*)\/(?:v1\/packets|p)\/(hp_[0-9A-Z]{26})\/?$/);
-  return m ? { baseUrl: `${u.origin}${m[1]}`, id: m[2]! } : null;
+  const path = u.pathname.replace(/\/$/, "");
+  const id = path.slice(path.lastIndexOf("/") + 1);
+  if (!/^hp_[0-9A-Z]{26}$/.test(id)) return null;
+  const rest = path.slice(0, path.length - id.length - 1);
+  const base = rest.endsWith("/v1/packets") ? rest.slice(0, -"/v1/packets".length) : rest.endsWith("/p") ? rest.slice(0, -2) : null;
+  return base === null ? null : { baseUrl: `${u.origin}${base}`, id };
 }
 
 export class BatonClient {
