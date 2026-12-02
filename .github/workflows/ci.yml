@@ -1,0 +1,75 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [22, 24] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}", cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Validate example packets
+        run: for f in examples/*.baton.json; do node packages/cli/dist/index.js validate "$f"; done
+
+  postgres:
+    # Runs the server suite against real Postgres (unit tests use embedded PGlite).
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: baton, POSTGRES_PASSWORD: baton, POSTGRES_DB: baton }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U baton" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Smoke test against Postgres
+        env:
+          DATABASE_URL: postgres://baton:baton@localhost:5432/baton
+          BATON_ENCRYPTION_KEYS: "k1:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+          BATON_HOME: ${{ runner.temp }}/baton-home
+        run: |
+          node apps/server/dist/main.js migrate
+          KEY=$(node apps/server/dist/main.js bootstrap --slug ci --email ci@example.com | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).api_key))")
+          (PORT=8080 node apps/server/dist/main.js serve &) && sleep 3
+          export BATON_API_KEY=$KEY
+          node packages/cli/dist/index.js init --user ci@example.com
+          node packages/cli/dist/index.js login --server http://localhost:8080 --register-key
+          ID=$(node packages/cli/dist/index.js create -t "CI smoke" -s "End-to-end on Postgres" --next "nothing")
+          node packages/cli/dist/index.js send "$ID" --to server
+          rm -rf "$BATON_HOME/outbox"
+          node packages/cli/dist/index.js receive "$ID" | grep -q "content hash verified"
+          node packages/cli/dist/index.js admin audit-verify
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cryptography
+      - run: PYTHONPATH=src python -m unittest discover tests
+        working-directory: sdks/python
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with: { context: ., push: false, tags: "baton-server:ci" }

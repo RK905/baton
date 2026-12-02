@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "baton": {
+      "command": "npx",
+      "args": ["-y", "@batonhq/mcp"],
+      "env": { "BATON_AGENT": "gemini-cli" },
+      "trust": false
+    }
+  }
+}

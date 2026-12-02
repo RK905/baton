@@ -1,0 +1,59 @@
+image:
+  repository: ghcr.io/rk905/baton-server
+  tag: ""            # defaults to .Chart.AppVersion
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+# Public https URL users and share links point at.
+publicUrl: https://baton.example.com
+
+# Existing Secret holding DATABASE_URL and BATON_ENCRYPTION_KEYS (and optional OIDC values).
+# Create it with your secret manager (External Secrets, Sealed Secrets, Vault). Never put keys in values.yaml.
+existingSecret: baton-secrets
+
+env:
+  LOG_LEVEL: info
+  BATON_RATE_LIMIT_RPM: "600"
+  BATON_TRUST_PROXY: "true"
+  BATON_SWEEP_INTERVAL_MIN: "0"   # the CronJob below runs retention instead
+  DATABASE_SSL: "true"
+  DATABASE_POOL_MAX: "10"
+  # BATON_OIDC_ISSUER: https://acme.okta.com/oauth2/default
+  # BATON_OIDC_AUDIENCE: api://baton
+  # BATON_OIDC_ORG: acme
+
+resources:
+  requests: { cpu: 100m, memory: 192Mi }
+  limits: { memory: 512Mi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 1
+
+retention:
+  schedule: "17 * * * *"
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: baton.example.com
+  tlsSecretName: baton-tls
+
+networkPolicy:
+  enabled: true
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

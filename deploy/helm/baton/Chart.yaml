@@ -1,0 +1,9 @@
+apiVersion: v2
+name: baton
+description: Baton team server — secure, verifiable knowledge handoff for AI agents and teams
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/RK905/baton
+sources: [https://github.com/RK905/baton]
+keywords: [ai, agents, mcp, handoff, knowledge]

@@ -1,0 +1,32 @@
+# Local/team evaluation stack: Postgres + Baton server.
+#   docker compose up -d
+#   docker compose run --rm baton bootstrap --slug acme --name "Acme" --email you@acme.com
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: baton
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-baton-local-only}
+      POSTGRES_DB: baton
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baton"]
+      interval: 5s
+      retries: 10
+
+  baton:
+    build: .
+    image: ghcr.io/rk905/baton-server:latest
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      # Compose is for evaluation; production must use https PUBLIC_URL and real keys.
+      NODE_ENV: development
+      DATABASE_URL: postgres://baton:${POSTGRES_PASSWORD:-baton-local-only}@postgres:5432/baton
+      BATON_PUBLIC_URL: ${BATON_PUBLIC_URL:-http://localhost:8080}
+      BATON_ENCRYPTION_KEYS: ${BATON_ENCRYPTION_KEYS:?generate with: echo "k1:$(openssl rand -base64 32)"}
+      LOG_LEVEL: info
+    ports: ["8080:8080"]
+
+volumes:
+  pgdata:

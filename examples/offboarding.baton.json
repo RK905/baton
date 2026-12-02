@@ -1,0 +1,97 @@
+{
+  "manifest": {
+    "spec": "baton/1.0",
+    "id": "hp_01M8RYMYH0MYKJEHK5TC4FJ5SC",
+    "title": "Offboarding: billing-exporter ownership",
+    "created_at": "2026-12-01T14:03:00.000Z",
+    "author": {
+      "type": "human+agent",
+      "user": "lee@example.com",
+      "agent": "claude-code"
+    },
+    "recipients": [
+      "team:data-platform"
+    ],
+    "scope": {
+      "repos": [
+        "billing-exporter"
+      ],
+      "envs": [],
+      "tags": [
+        "offboarding",
+        "ownership"
+      ]
+    },
+    "status": "done",
+    "classification": "internal",
+    "permissions": {
+      "can_reshare": false,
+      "can_query": true
+    },
+    "hash": "sha256:ce4ee6a87cad87d5692241c588a62a5f7eed10754794b97496e3f379a0f697c3",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "k_763dea132e50e6c6",
+      "public_key": "MCowBQYDK2VwAyEAVlG5x/nnxj0PfMOyGLAe3QdBwUo81qjnZG4nAos6hgc=",
+      "value": "lA/ubUptTZCxnSI/YM7pUbwv9bL3EVs9syFl9cIRlMfyIV7AKi56ErMTlqkDw/ysuvcg8xEgKZp9kl9CN5ufDA=="
+    }
+  },
+  "summary": "billing-exporter turns usage events into nightly invoices for the finance warehouse. It is stable but has two sharp edges: the month-end backfill job and the currency-rounding rule agreed with finance. Ownership moves to the data-platform team.",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Nightly export runs at 01:30 UTC via the billing-export CronJob",
+      "source": {
+        "type": "file",
+        "value": "billing-exporter/deploy/cronjob.yaml:9"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f2",
+      "claim": "Amounts are rounded half-even per line item, never per invoice (finance requirement)",
+      "source": {
+        "type": "ticket",
+        "value": "FIN-212"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f3",
+      "claim": "Month-end backfill must run with --no-dedupe or invoices double-count credits",
+      "source": {
+        "type": "file",
+        "value": "billing-exporter/README.md:41"
+      },
+      "confidence": "verified"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "decision": "Keep rounding per line item",
+      "rationale": "Matches the ERP's reconciliation; per-invoice rounding caused 1-cent mismatches.",
+      "alternatives": [
+        "Round per invoice"
+      ],
+      "fact_ids": [
+        "f2"
+      ]
+    }
+  ],
+  "open_items": [
+    {
+      "id": "o1",
+      "text": "Add data-platform on-call to the billing-exporter PagerDuty service",
+      "requires_confirmation": false
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "p1",
+      "text": "The staging warehouse has no FX table; currency tests only pass against prod snapshots.",
+      "fact_ids": []
+    }
+  ],
+  "artifacts": []
+}

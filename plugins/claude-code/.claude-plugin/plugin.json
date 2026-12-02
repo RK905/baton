@@ -1,0 +1,10 @@
+{
+  "name": "baton",
+  "version": "0.1.0",
+  "description": "Pass the context, not the chat log. /handoff packages this session into a signed, redacted Baton packet; /receive loads one and continues.",
+  "author": { "name": "Baton contributors", "url": "https://github.com/RK905/baton" },
+  "homepage": "https://github.com/RK905/baton",
+  "repository": "https://github.com/RK905/baton",
+  "license": "MIT",
+  "keywords": ["handoff", "context", "mcp", "knowledge-transfer"]
+}

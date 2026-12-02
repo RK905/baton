@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+.git
+sdks
+examples
+docs
+plugins
+deploy
+*.md
+!apps/**/package.json

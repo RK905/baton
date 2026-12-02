@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "baton.fullname" . }}-migrate-{{ .Release.Revision }}
+  labels: {{- include "baton.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: migrate
+          image: {{ include "baton.image" . }}
+          args: ["migrate"]
+          envFrom: [{ secretRef: { name: {{ .Values.existingSecret }} } }]
+          env: {{- include "baton.env" . | nindent 12 }}
+          securityContext: {{- include "baton.securityContext" . | nindent 12 }}

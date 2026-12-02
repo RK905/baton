@@ -1,0 +1,15 @@
+{
+  "name": "baton",
+  "owner": { "name": "Baton contributors", "url": "https://github.com/RK905/baton" },
+  "metadata": { "description": "Secure, verifiable knowledge handoff between AI agents and people." },
+  "plugins": [
+    {
+      "name": "baton",
+      "source": "./plugins/claude-code",
+      "description": "/handoff and /receive: package session knowledge into signed, redacted packets another person or agent can resume.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["handoff", "context", "mcp", "knowledge", "team"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@batonhq/spec",
+  "version": "0.1.0",
+  "description": "Baton Handoff Packet specification: schema, canonical hashing and ed25519 signatures.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "schema"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node dist/emit-schema.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": { "zod": "^4.1.0" },
+  "repository": { "type": "git", "url": "https://github.com/RK905/baton.git", "directory": "packages/spec" }
+}

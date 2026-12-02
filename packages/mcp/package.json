@@ -1,0 +1,21 @@
+{
+  "name": "@batonhq/mcp",
+  "version": "0.1.0",
+  "description": "Baton MCP server: create, redact, sign, send, receive and verify handoff packets from any MCP-capable agent.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "baton-mcp": "./dist/index.js" },
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": { ".": { "types": "./dist/server.d.ts", "default": "./dist/server.js" } },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json && chmod +x dist/index.js", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": {
+    "@batonhq/core": "workspace:*",
+    "@batonhq/redact": "workspace:*",
+    "@batonhq/spec": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.1.0"
+  },
+  "repository": { "type": "git", "url": "https://github.com/RK905/baton.git", "directory": "packages/mcp" }
+}

@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "baton": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@batonhq/mcp"],
+      "env": { "BATON_AGENT": "vscode-copilot" }
+    }
+  }
+}

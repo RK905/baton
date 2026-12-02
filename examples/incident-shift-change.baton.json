@@ -1,0 +1,131 @@
+{
+  "manifest": {
+    "spec": "baton/1.0",
+    "id": "hp_01M8RYMYH0F96QHJKDPGXRCJQW",
+    "title": "INC-4821 checkout p99 latency — shift handoff 02:00 UTC",
+    "created_at": "2026-12-01T14:03:00.000Z",
+    "author": {
+      "type": "human+agent",
+      "user": "priya@example.com",
+      "agent": "cursor"
+    },
+    "recipients": [
+      "team:sre-oncall"
+    ],
+    "scope": {
+      "repos": [
+        "payments-adapter"
+      ],
+      "envs": [
+        "prod"
+      ],
+      "tags": [
+        "incident",
+        "latency"
+      ]
+    },
+    "status": "blocked",
+    "classification": "confidential",
+    "expires_at": "2026-12-15T14:03:00.000Z",
+    "permissions": {
+      "can_reshare": false,
+      "can_query": true
+    },
+    "hash": "sha256:b6ddc7929d3d6b0a659c95956e21e5a06f80e92db6c021df7acb637ae458dee3",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "k_763dea132e50e6c6",
+      "public_key": "MCowBQYDK2VwAyEAVlG5x/nnxj0PfMOyGLAe3QdBwUo81qjnZG4nAos6hgc=",
+      "value": "07+hzcivgyCqV3M9aYcjvEPYJx8tmzfAlkq05Hx6GQwepdaMcmj/3lMnRhRTsHDs/RQoPgPLUL3uqXuoaEUwAg=="
+    }
+  },
+  "summary": "Checkout p99 rose from 400ms to 2.8s at 23:10 UTC. Mitigated to ~900ms by scaling the payments-adapter deployment from 6 to 12 replicas. Root cause not confirmed; leading hypothesis is connection-pool exhaustion toward the card processor after the 22:45 config deploy.",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "p99 latency jumped at 23:10 UTC, 25 minutes after config deploy #1182",
+      "source": {
+        "type": "url",
+        "value": "https://grafana.example.com/d/checkout?from=now-6h"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f2",
+      "claim": "Deploy #1182 lowered processor.pool.max from 200 to 50",
+      "source": {
+        "type": "ticket",
+        "value": "DEPLOY-1182"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f3",
+      "claim": "Database CPU and replication lag are normal throughout",
+      "source": {
+        "type": "query",
+        "value": "rds:checkout-prod CPUUtilization, ReplicaLag last 6h"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f4",
+      "claim": "Card processor status page reports no incident",
+      "source": {
+        "type": "human",
+        "value": "processor TAM on bridge call"
+      },
+      "confidence": "reported"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "decision": "Scale out instead of rolling back #1182 overnight",
+      "rationale": "#1182 also contains a PCI logging fix that compliance wants kept; scale-out restored acceptable latency.",
+      "alternatives": [
+        "Full rollback of #1182"
+      ],
+      "fact_ids": [
+        "f1",
+        "f2"
+      ]
+    }
+  ],
+  "open_items": [
+    {
+      "id": "o1",
+      "text": "With payments lead approval, ship a config-only change restoring processor.pool.max=200 and watch p99 for 30 minutes",
+      "priority": "p0",
+      "owner": "next on-call",
+      "requires_confirmation": true
+    },
+    {
+      "id": "o2",
+      "text": "Scale payments-adapter back to 6 replicas once p99 < 500ms for 1h",
+      "priority": "p1",
+      "requires_confirmation": true
+    },
+    {
+      "id": "o3",
+      "text": "Write the incident timeline in INC-4821",
+      "priority": "p2",
+      "requires_confirmation": false
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "p1",
+      "text": "Restarting pods only helps for ~10 minutes, then latency climbs again — don't burn time on rolling restarts.",
+      "fact_ids": []
+    },
+    {
+      "id": "p2",
+      "text": "The 'db slow query' alert fired at 23:20 but is a symptom (retries), not the cause.",
+      "fact_ids": [
+        "f3"
+      ]
+    }
+  ],
+  "artifacts": []
+}

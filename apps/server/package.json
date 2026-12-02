@@ -1,0 +1,30 @@
+{
+  "name": "@batonhq/server",
+  "version": "0.1.0",
+  "description": "Baton team server: multi-tenant packet hosting with RBAC, SSO/OIDC, SCIM, audit log, retention and encryption at rest.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": { "baton-server": "./dist/main.js" },
+  "main": "./dist/app.js",
+  "types": "./dist/app.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/main.ts serve",
+    "start": "node dist/main.js serve"
+  },
+  "dependencies": {
+    "@batonhq/core": "workspace:*",
+    "@batonhq/redact": "workspace:*",
+    "@batonhq/spec": "workspace:*",
+    "@electric-sql/pglite": "^0.6.1",
+    "@hono/node-server": "^2.1.0",
+    "hono": "^4.13.0",
+    "jose": "^6.2.0",
+    "pg": "^8.23.0",
+    "pino": "^10.4.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": { "@types/pg": "^8.23.0" }
+}

@@ -1,0 +1,122 @@
+{
+  "manifest": {
+    "spec": "baton/1.0",
+    "id": "hp_01M8RYMYH09H1F67P4CA5JDAB4",
+    "title": "Stage SQS sendMessage denied — root cause + fix",
+    "created_at": "2026-12-01T14:03:00.000Z",
+    "author": {
+      "type": "human+agent",
+      "user": "alex@example.com",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5"
+    },
+    "recipients": [
+      "sam@example.com"
+    ],
+    "scope": {
+      "repos": [
+        "orders-service",
+        "infra-terraform"
+      ],
+      "envs": [
+        "stage"
+      ],
+      "tags": [
+        "sqs",
+        "iam"
+      ]
+    },
+    "status": "in_progress",
+    "classification": "internal",
+    "expires_at": "2026-12-31T14:03:00.000Z",
+    "permissions": {
+      "can_reshare": false,
+      "can_query": true
+    },
+    "hash": "sha256:7eb05223ff385d973e146338ab2ba90f239314c25614dfedada1cb7ad4f20658",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "k_763dea132e50e6c6",
+      "public_key": "MCowBQYDK2VwAyEAVlG5x/nnxj0PfMOyGLAe3QdBwUo81qjnZG4nAos6hgc=",
+      "value": "F6VBfWynsmF3InKM+CRjV6pf80spUFQJT31p1yPtq2PBguY8XI+zrxnuwbWskuInnjmiCYNrB/J2sPqm5NGsDg=="
+    }
+  },
+  "summary": "Producer lambdas on stage fail with AccessDenied on sqs:SendMessage. The root cause is the queue resource policy (it names the dev account as principal), not IAM on the lambda role. Two of three queue policies are fixed by hand; inventory-events remains, and the Terraform module may revert the manual fixes.",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "Queue policy for orders-stg-queue allows the dev account principal, not stage",
+      "source": {
+        "type": "command",
+        "value": "aws sqs get-queue-attributes --queue-url $ORDERS_STG_URL --attribute-names Policy"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f2",
+      "claim": "Producer lambda reads the queue URL from config key queues.orders",
+      "source": {
+        "type": "file",
+        "value": "orders-service/lambda/producer/main.ts:88"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f3",
+      "claim": "Lambda execution role already allows sqs:SendMessage on all three queues",
+      "source": {
+        "type": "command",
+        "value": "aws iam simulate-principal-policy --policy-source-arn <role> --action-names sqs:SendMessage"
+      },
+      "confidence": "verified"
+    },
+    {
+      "id": "f4",
+      "claim": "Queue policies are managed by the sqs module and will be re-applied on the next terraform apply",
+      "source": {
+        "type": "file",
+        "value": "infra-terraform/modules/sqs/policy.tf:12"
+      },
+      "confidence": "inferred"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "decision": "Fix the queue resource policy, not the lambda role",
+      "rationale": "The role already allows SendMessage; the deny comes from the resource policy principal.",
+      "alternatives": [
+        "Widen the lambda IAM role",
+        "Move producers to the dev account"
+      ],
+      "fact_ids": [
+        "f1",
+        "f3"
+      ]
+    }
+  ],
+  "open_items": [
+    {
+      "id": "o1",
+      "text": "Update the inventory-events queue policy principal to the stage account (same change as the other two)",
+      "priority": "p1",
+      "requires_confirmation": true
+    },
+    {
+      "id": "o2",
+      "text": "Change infra-terraform/modules/sqs/policy.tf so terraform apply does not revert the manual fixes",
+      "priority": "p1",
+      "requires_confirmation": true
+    }
+  ],
+  "pitfalls": [
+    {
+      "id": "p1",
+      "text": "CloudTrail shows the lambda role as the principal, which makes it look like an IAM problem. It isn't — check the queue policy first.",
+      "fact_ids": [
+        "f3"
+      ]
+    }
+  ],
+  "artifacts": []
+}
