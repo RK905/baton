@@ -13,6 +13,8 @@ signed, redacted **Handoff Packet** that another person or agent can pick up and
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Spec](https://img.shields.io/badge/spec-baton%2F1.0-FF6A2B)
 ![MCP](https://img.shields.io/badge/MCP-compatible-2FA36B)
+[![npm: baton-mcp](https://img.shields.io/npm/v/@geeksdobyte/baton-mcp?label=%40geeksdobyte%2Fbaton-mcp)](https://www.npmjs.com/package/@geeksdobyte/baton-mcp)
+[![npm: baton-cli](https://img.shields.io/npm/v/@geeksdobyte/baton-cli?label=%40geeksdobyte%2Fbaton-cli)](https://www.npmjs.com/package/@geeksdobyte/baton-cli)
 
 [Quickstart](#quickstart) · [Agents](#works-with-your-agents) · [Teams & enterprise](#for-teams-and-enterprise) ·
 [Packet spec](docs/spec.md) · [Self-hosting](docs/self-hosting.md) · [Security](docs/security/threat-model.md) ·
@@ -65,9 +67,8 @@ flowchart LR
 
 ## Quickstart
 
-> Packages are published under `@geeksdobyte/baton-*`. Until the first npm release, build from source:
-> `git clone https://github.com/RK905/baton && cd baton && pnpm install && pnpm build`, then use
-> `node packages/cli/dist/index.js` for `baton` and `node packages/mcp/dist/index.js` for the MCP server.
+Free and open source (MIT). Requires Node.js 20.11+. Packages are on npm under
+[`@geeksdobyte/baton-*`](https://www.npmjs.com/org/geeksdobyte).
 
 ### Solo (no server) — 60 seconds
 
@@ -182,6 +183,17 @@ Criteria, and [`docs/security/threat-model.md`](docs/security/threat-model.md) f
 
 Full spec: [`docs/spec.md`](docs/spec.md) · JSON Schema: [`packages/spec/schema/packet.schema.json`](packages/spec/schema/packet.schema.json) ·
 Examples: [`examples/`](examples)
+
+## Packages
+
+| npm package | What it is |
+|---|---|
+| [`@geeksdobyte/baton-mcp`](https://www.npmjs.com/package/@geeksdobyte/baton-mcp) | MCP server: `npx -y @geeksdobyte/baton-mcp` |
+| [`@geeksdobyte/baton-cli`](https://www.npmjs.com/package/@geeksdobyte/baton-cli) | `baton` command: `npm i -g @geeksdobyte/baton-cli` |
+| [`@geeksdobyte/baton-sdk`](https://www.npmjs.com/package/@geeksdobyte/baton-sdk) | TypeScript client for the team server |
+| [`@geeksdobyte/baton-core`](https://www.npmjs.com/package/@geeksdobyte/baton-core) | Build, verify, render, query packets in your own tools |
+| [`@geeksdobyte/baton-spec`](https://www.npmjs.com/package/@geeksdobyte/baton-spec) | Packet schema, canonical hashing, signatures |
+| [`@geeksdobyte/baton-redact`](https://www.npmjs.com/package/@geeksdobyte/baton-redact) | Secret/PII scanner |
 
 ## Repository layout
 

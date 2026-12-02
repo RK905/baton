@@ -15,8 +15,8 @@ Baton speaks MCP, so any MCP-capable agent can create and receive packets. Each 
 | Anything else | [`AGENTS.md`](AGENTS.md) | MCP stdio: `npx -y @geeksdobyte/baton-mcp`, or the `baton` CLI |
 | Python agents (LangGraph, CrewAI, OpenAI Agents SDK, custom) | [`../sdks/python`](../sdks/python) | `pip install` the SDK, call the team server |
 
-> **Before npm publication:** replace `npx -y @geeksdobyte/baton-mcp` with `node /absolute/path/to/baton/packages/mcp/dist/index.js`
-> after running `pnpm install && pnpm build` in a clone.
+> All configs run the published MCP server with `npx -y @geeksdobyte/baton-mcp` (Node.js 20.11+). To run a local
+> build instead, use `node /absolute/path/to/baton/packages/mcp/dist/index.js` after `pnpm install && pnpm build`.
 
 Set `BATON_AGENT` so packets record which tool authored them, and `BATON_ROOTS` (colon-separated) if the agent's
 working directory isn't the repository root you want sources verified against.
