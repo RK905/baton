@@ -22,7 +22,7 @@
     "@geeksdobyte/baton-redact": "workspace:*",
     "@geeksdobyte/baton-sdk": "workspace:*",
     "@geeksdobyte/baton-spec": "workspace:*",
-    "commander": "^14.0.0"
+    "commander": "^15.1.0"
   },
   "repository": {
     "type": "git",
