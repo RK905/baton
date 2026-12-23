@@ -29,7 +29,7 @@
     "@geeksdobyte/baton-core": "workspace:*",
     "@geeksdobyte/baton-redact": "workspace:*",
     "@geeksdobyte/baton-spec": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.1.0"
   },
   "repository": {
